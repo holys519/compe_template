@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-10-05T23:55:00+09:00",
+  "last_success": "2026-10-05T20:55:00+09:00",
+  "approval_observed_at": "2026-10-05T20:55:00+09:00",
+  "new_submissions": 0,
+  "local_analysis": true,
+  "board_ok": false,
+  "pending": null,
+  "approval": "unavailable",
+  "unmatched": 1,
+  "missing_results": 1,
+  "hold_reasons": [
+    "承認元を読めません。以前の許可を再利用しません。",
+    "compe:P1:R1 の受理を確認できません。この計画の新規投入を保留します。",
+    "終了後の集計が未確認のジョブが1件あります。"
+  ]
+}

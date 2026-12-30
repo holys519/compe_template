@@ -157,3 +157,19 @@ cache/
 tmp/
 submissions/*
 !submissions/.gitkeep
+
+# Container images, including temporary copies.
+*.[sS][iI][fF]
+*.[sS][iI][fF].*
+*.[sS][iI][mM][gG]
+*.[sS][qQ][uU][aA][sS][hH][fF][sS]
+
+# Daily reports, observations and replies can contain private experiment notes.
+/daily.json
+/daily-notes/
+/daily-sync/
+/daily-drafts/
+/reports/daily/
+/reports/preview/
+/examples/incident/reports/
+/examples/tabular/*.csv

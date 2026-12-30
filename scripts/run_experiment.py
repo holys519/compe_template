@@ -46,8 +46,11 @@ def now_iso() -> str:
 
 
 def git_value(root: Path, *args: str) -> str | None:
+    # A template copied into a workspace must not inspect a parent repository.
+    if not (root / ".git").exists():
+        return None
     result = subprocess.run(
-        ["git", *args], cwd=root, capture_output=True, text=True, check=False
+        ["git", "--no-optional-locks", *args], cwd=root, capture_output=True, text=True, check=False
     )
     return result.stdout.strip() if result.returncode == 0 else None
 
@@ -111,6 +114,8 @@ def main() -> int:
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", run_id):
         raise SystemExit("run id may contain only letters, numbers, dash, underscore, and dot")
     run_dir = root / "runs" / args.env / exp / run_id
+    if run_dir.resolve() != run_dir or run_id in (".", ".."):
+        raise SystemExit("run directory must be inside runs/ without links")
     if run_dir.exists():
         raise SystemExit(f"refusing to overwrite existing run: {run_dir.relative_to(root)}")
     run_dir.mkdir(parents=True)

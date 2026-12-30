@@ -5,6 +5,7 @@ import operator
 import re
 import tomllib
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -135,4 +136,20 @@ def latest_run_dir(root: Path, env: str, exp: str) -> Path | None:
     if not parent.exists():
         return None
     candidates = [path for path in parent.iterdir() if path.is_dir()]
-    return max(candidates, key=lambda path: path.stat().st_mtime_ns) if candidates else None
+
+    def run_time(path: Path) -> tuple[float, str]:
+        # Adding comparison.json or copying an old run changes the directory mtime.
+        job = path / "job.json"
+        if not job.is_file():
+            return float("-inf"), path.name
+        try:
+            record = load_json(job)
+            stamp = record.get("started_at") or record.get("finished_at")
+            parsed = datetime.fromisoformat(stamp)
+            if parsed.tzinfo is not None:
+                return parsed.timestamp(), path.name
+        except (OSError, TypeError, ValueError, OverflowError):
+            pass
+        return job.stat().st_mtime, path.name
+
+    return max(candidates, key=run_time, default=None)

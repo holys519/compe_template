@@ -30,8 +30,8 @@ def main() -> int:
         "",
         f"Generated: {date.today().isoformat()}",
         "",
-        "| Experiment | Env | Title | Latest run | Gate | Metrics |",
-        "|---|---|---|---|---|---|",
+        "| Experiment | Env | Title | Latest run | Gate | Metrics | Comparison |",
+        "|---|---|---|---|---|---|---|",
     ]
     count = 0
     for env, dirname in ENV_DIRS.items():
@@ -44,8 +44,12 @@ def main() -> int:
             run_name = "-"
             gate = "-"
             metrics_text = "-"
+            comparison = "-"
             if latest:
                 run_name = latest.name
+                summary = latest / "comparison.json"
+                if summary.is_file():
+                    comparison = f"[comparison]({summary.relative_to(root).as_posix()})"
                 if (latest / "job.json").exists():
                     gate = str(load_json(latest / "job.json").get("decision", "-"))
                 if (latest / "metrics.json").exists():
@@ -63,13 +67,14 @@ def main() -> int:
                         run_name,
                         gate,
                         metrics_text,
+                        comparison,
                     )
                 )
                 + " |"
             )
             count += 1
     if count == 0:
-        lines.append("| - | - | No experiments yet | - | - | - |")
+        lines.append("| - | - | No experiments yet | - | - | - | - |")
     output.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(f"wrote {output.relative_to(root) if output.is_relative_to(root) else output}")
     return 0

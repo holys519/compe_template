@@ -19,7 +19,9 @@ from run_experiment import portable_command  # noqa: E402
 
 class ExperimentToolsTest(unittest.TestCase):
     def test_global_next_id_is_shared_by_mac_and_gpu(self) -> None:
-        with tempfile.TemporaryDirectory() as directory:
+        parent = Path(__file__).absolute().parent
+        self.assertEqual(parent.resolve(), parent)
+        with tempfile.TemporaryDirectory(dir=parent) as directory:
             root = Path(directory)
             (root / "m_experiments" / "exp002").mkdir(parents=True)
             (root / "l_experiments" / "exp007").mkdir(parents=True)

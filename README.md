@@ -3,6 +3,20 @@
 Kaggle コンペで、Macの軽量検証、RTX 3090の本実験、GPUクラスタ／クラウド実験へ同じ実験番号を引き継ぐためのテンプレートです。
 RSNA リポジトリの「仮説を先に書く」「実験ごとに設定と結果を残す」「`metrics.json` を結果の契約にする」という運用を、小さく再利用できる形にしています。
 
+## 実験ハーネスを試す
+
+データの照合、初回EDA、仮説の事前登録、実験、同条件での比較、判断を引き継ぐHTML日報をつなぎます。Python 3.11以上で次の2つを試せます。どちらも外部通信、GPU、認証情報は不要です。
+
+```bash
+make demo
+make incident
+```
+
+- `make demo` は架空の回帰コンペを毎回新しい `tmp/demo-*/` 内で実行します。最後に表示されるHTMLで、平均誤差が下がった一方で悪化した2件を確認できます。実際のコンペのデータや実験番号には触れません。
+- `make incident` は [3日間不在の訓練データ](examples/incident/daily-notes/2026-10-02.json) を使います。`examples/incident/reports/daily/index.html` を開くと、5件の未決事項の優先順位、同期失敗、投入保留の理由が分かります。
+
+新しいコンペでは [ハーネスの導入と運用](docs/harness.md) に沿って `make init` から始めます。毎朝の入口は `reports/daily/index.html` です。日報の解説や判断は [執筆手順](docs/daily-report.md) に従ってAgentが記録します。GitHubやSlurmへの実接続と定期実行は設定されていません。
+
 ## 対戦・シミュレーション系コンペ向けの追加ガイド（2026-10 追加）
 
 - [評価プロトコル](docs/evaluation-protocol.md)（seed 台帳・事前登録・one look・screen の偽陽性・無言失敗）
@@ -20,7 +34,7 @@ RSNA リポジトリの「仮説を先に書く」「実験ごとに設定と結
 
 1つの仮説には1つの `expNNN` を割り当てます。Macで成立した `m_experiments/exp001` は、番号を変えずに `l_experiments/exp001`、さらに `g_experiments/exp001` へ昇格します。環境差を新しい実験として数えないためです。
 
-## 最初の5分
+## 実験ランナー単体の動作確認
 
 Python 3.11 以上だけで実験管理ツールとサンプル実験を動かせます。
 
@@ -62,7 +76,11 @@ compe_template/
 │   ├── m/expNNN/<run_id>/
 │   ├── l/expNNN/<run_id>/
 │   └── g/expNNN/<run_id>/
-├── scripts/                    # 作成、昇格、実行、一覧生成
+├── examples/                   # 架空の回帰コンペと複合障害の訓練
+├── daily-notes/                # 初期化後、Agentが書く解説と判断履歴（ローカル）
+├── daily-sync/                 # 同期・承認観測を別途記録する場合の入力
+├── reports/daily/              # 生成した日報と一覧（ローカル）
+├── scripts/                    # データ確認、作成、実行、比較、日報
 ├── src/compe/                  # 実験間で共有する安定コード
 ├── templates/experiment/       # 新規実験の雛形
 └── tests/
@@ -89,4 +107,4 @@ compe_template/
 4. `templates/experiment/run.py` を最初のベースラインに合わせる
 5. 必要なら `src/compe/` にdataset、model、metricを追加する
 
-データへの絶対パスはコードに書かず、`COMPE_DATA_DIR` または `configs/default.toml` で切り替えます。
+データへの絶対パスはコードに書かず、競技実装では `COMPE_DATA_DIR` または `configs/default.toml` を利用できます。ハーネスのCSV取得、目録、初回EDAはリポジトリ内の `data/raw/` を対象とします。
