@@ -17,6 +17,10 @@ make incident
 
 新しいコンペでは [ハーネスの導入と運用](docs/harness.md) に沿って `make init` から始めます。毎朝の入口は `reports/daily/index.html` です。日報の解説や判断は [執筆手順](docs/daily-report.md) に従ってAgentが記録します。GitHubやSlurmへの実接続と定期実行は設定されていません。
 
+## 提出の提案
+
+[競技ごとの提出方法と上限](docs/submission.md)を設定したら、Agent が公式の残枠と履歴を確認して `submissions/review.json` に候補を記録します。`make propose` と `make status` は、次回更新（通常は日本時間 09:00）と最終締切の両方に間に合い、順位の向上を見込める候補または検証の目的が明確な候補を表示します。送信や定期実行は行いません。
+
 ## 対戦・シミュレーション系コンペ向けの追加ガイド（2026-10 追加）
 
 - [評価プロトコル](docs/evaluation-protocol.md)（seed 台帳・事前登録・one look・screen の偽陽性・無言失敗）

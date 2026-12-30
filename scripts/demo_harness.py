@@ -34,7 +34,7 @@ def run_demo(project: Path) -> Path:
         return result.stdout
 
     for name in ("experiment_lib", "harness", "prepare_data", "new_experiment", "run_experiment",
-                 "compare_runs", "status", "report"):
+                 "compare_runs", "status", "submission_review", "report"):
         file = f"scripts/{name}.py"
         write(file, checked(root / file).read_text(encoding="utf-8"))
     for name in ("__init__.py", "brief.py", "brief.css", "health.py", "decisions.py",

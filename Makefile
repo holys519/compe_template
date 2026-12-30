@@ -6,10 +6,13 @@ ifeq ($(strip $(PYTHON)),)
 $(error Python 3.11+ required. Set PYTHON to a working interpreter)
 endif
 
-.PHONY: status test report init draft daily preview prepare eda demo incident
+.PHONY: status propose test report init draft daily preview prepare eda demo incident
 
 status:
 	$(PYTHON) scripts/status.py
+
+propose:
+	@$(PYTHON) scripts/submission_review.py
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v

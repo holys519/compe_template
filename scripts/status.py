@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 
 from daily.brief import checked
 from experiment_lib import ENV_DIRS, latest_run_dir, load_json, load_toml, repo_root
+from submission_review import JST, review
 
 
 def show_harness(root: Path) -> None:
@@ -38,6 +39,7 @@ def show_harness(root: Path) -> None:
 def main() -> int:
     root = repo_root()
     show_harness(root)
+    print(*review(root, datetime.now(JST)), sep="\n")
     rows: list[tuple[str, str, str, str, str, str]] = []
     for env, dirname in ENV_DIRS.items():
         for exp_dir in sorted((root / dirname).glob("exp*")):
